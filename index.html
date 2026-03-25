@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Instituto Superior Tecnológico Ayacucho</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    :root {
+      --rojo-estado: #b51e23;
+      --rojo-estado-oscuro: #8f171b;
+      --azul-institucional: #1f3c88;
+      --azul-oscuro: #0f1f4d;
+      --dorado: #c9a227;
+      --claro: #f4f6f9;
+      --blanco: #ffffff;
+      --texto: #24324a;
+      --gris: #6b7280;
+      --sombra: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--claro);
+      color: var(--texto);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .contenedor {
+      width: min(1180px, 92%);
+      margin: 0 auto;
+    }
+
+    @keyframes aparecerArriba {
+      from {
+        opacity: 0;
+        transform: translateY(35px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes aparecerIzquierda {
+      from {
+        opacity: 0;
+        transform: translateX(-40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes aparecerDerecha {
+      from {
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes flotar {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-8px);
+      }
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(90deg, var(--rojo-estado) 0%, var(--rojo-estado-oscuro) 35%, var(--azul-institucional) 100%);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      border-bottom: 4px solid var(--dorado);
+    }
+
+    .barra {
+      min-height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding: 12px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--blanco);
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      animation: aparecerIzquierda 1s ease;
+    }
+
+    .logo img {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: var(--blanco);
+      border-radius: 10px;
+      padding: 5px;
+      box-shadow: 0 5px 14px rgba(0, 0, 0, 0.22);
+      transition: transform 0.3s ease;
+    }
+
+    .logo img:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-texto {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .logo-texto .subtitulo {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #f7e8b1;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+
+    .logo-texto .titulo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--blanco);
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .menu a {
+      color: var(--blanco);
+      font-weight: 600;
+      padding: 10px 0;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .menu a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #ffe082;
+      transition: width 0.3s ease;
+    }
+
+    .menu a:hover {
+      color: #ffe7a7;
+    }
+
+    .menu a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      min-height: 92vh;
+      background:
+        linear-gradient(rgba(15, 31, 77, 0.80), rgba(15, 31, 77, 0.74)),
+        url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(181, 30, 35, 0.10), transparent 55%);
+      pointer-events: none;
+    }
+
+    .hero-contenido {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-texto {
+      flex: 1 1 520px;
+      color: var(--blanco);
+      animation: aparecerIzquierda 1.2s ease;
+    }
+
+    .hero-texto .etiqueta {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 8px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+    }
+
+    .hero-texto h1 {
+      font-size: clamp(2.3rem, 5vw, 4rem);
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero-texto p {
+      max-width: 650px;
+      font-size: 1.05rem;
+      color: #e5edf9;
+      margin-bottom: 28px;
+      text-align: justify;
+    }
+
+    .botones {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-principal {
+      background: var(--dorado);
+      color: #1f1f1f;
+      box-shadow: 0 8px 20px rgba(201, 162, 39, 0.35);
+    }
+
+    .btn-secundario {
+      border: 2px solid rgba(255,255,255,0.7);
+      color: var(--blanco);
+      background: transparent;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    .btn-principal:hover {
+      background: #e1ba45;
+    }
+
+    .btn-secundario:hover {
+      background: rgba(255,255,255,0.10);
+    }
+
+    .hero-imagen {
+      flex: 1 1 360px;
+      animation: aparecerDerecha 1.3s ease;
+    }
+
+    .hero-imagen img {
+      border-radius: 24px;
+      box-shadow: 0 25px 60px rgba(0,0,0,0.28);
+      animation: flotar 4s ease-in-out infinite;
+      border: 4px solid rgba(255,255,255,0.22);
+    }
+
+    .seccion {
+      padding: 80px 0;
+    }
+
+    .encabezado-seccion {
+      text-align: center;
+      margin-bottom: 46px;
+      animation: aparecerArriba 1s ease;
+    }
+
+    .encabezado-seccion h2 {
+      font-size: 2.1rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 12px;
+      position: relative;
+      display: inline-block;
+      padding-bottom: 10px;
+    }
+
+    .encabezado-seccion h2::after {
+      content: "";
+      display: block;
+      width: 70px;
+      height: 4px;
+      margin: 10px auto 0;
+      background: linear-gradient(90deg, var(--rojo-estado), var(--dorado));
+      border-radius: 999px;
+    }
+
+    .encabezado-seccion p {
+      max-width: 750px;
+      margin: 0 auto;
+      color: var(--gris);
+    }
+
+    .institucional {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+      flex-wrap: wrap;
+    }
+
+    .institucional-imagen,
+    .institucional-texto {
+      flex: 1 1 450px;
+    }
+
+    .institucional-imagen img {
+      border-radius: 20px;
+      box-shadow: var(--sombra);
+      transition: transform 0.35s ease;
+    }
+
+    .institucional-imagen img:hover {
+      transform: scale(1.02);
+    }
+
+    .institucional-texto h3 {
+      font-size: 1.8rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 16px;
+    }
+
+    .institucional-texto p {
+      color: #4b5563;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    .cursos {
+      background: linear-gradient(180deg, #eef3f9 0%, #f9fbfe 100%);
+    }
+
+    .grid-cursos {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .tarjeta {
+      background: var(--blanco);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--sombra);
+      flex: 1 1 320px;
+      max-width: 360px;
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+      animation: aparecerArriba 1s ease;
+      border-top: 5px solid var(--rojo-estado);
+    }
+
+    .tarjeta:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .tarjeta img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+    }
+
+    .tarjeta-contenido {
+      padding: 24px;
+    }
+
+    .tarjeta-contenido h3 {
+      color: var(--azul-oscuro);
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .tarjeta-contenido p {
+      color: var(--gris);
+      margin-bottom: 18px;
+      text-align: justify;
+    }
+
+    .tarjeta-contenido a {
+      color: var(--rojo-estado);
+      font-weight: 700;
+    }
+
+    .tarjeta-contenido a:hover {
+      color: var(--azul-institucional);
+    }
+
+    .beneficios-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .beneficio {
+      background: var(--blanco);
+      padding: 24px;
+      border-radius: 16px;
+      box-shadow: var(--sombra);
+      flex: 1 1 240px;
+      max-width: 270px;
+      text-align: center;
+      transition: transform 0.3s ease;
+      border-bottom: 4px solid var(--dorado);
+    }
+
+    .beneficio:hover {
+      transform: scale(1.04);
+    }
+
+    .beneficio h4 {
+      color: var(--azul-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .beneficio p {
+      color: var(--gris);
+      font-size: 0.96rem;
+    }
+
+    .inscripcion {
+      background: #ffffff;
+    }
+
+    .formulario {
+      max-width: 700px;
+      margin: 0 auto;
+      background: var(--blanco);
+      padding: 30px;
+      border-radius: 18px;
+      box-shadow: var(--sombra);
+      border-top: 5px solid var(--rojo-estado);
+    }
+
+    .grupo-formulario {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .campo {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .campo-completo {
+      grid-column: 1 / -1;
+    }
+
+    .campo label {
+      font-weight: 700;
+      color: var(--azul-oscuro);
+    }
+
+    .campo input,
+    .campo select,
+    .campo textarea {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .campo input:focus,
+    .campo select:focus,
+    .campo textarea:focus {
+      border-color: var(--azul-institucional);
+      box-shadow: 0 0 0 4px rgba(31, 60, 136, 0.10);
+    }
+
+    .acciones-formulario {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .footer {
+      background: linear-gradient(90deg, var(--azul-oscuro), var(--azul-institucional));
+      color: #d7e2f3;
+      padding: 30px 0;
+      text-align: center;
+      border-top: 4px solid var(--dorado);
+    }
+
+    .footer p {
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 900px) {
+      .barra {
+        justify-content: center;
+      }
+
+      .menu {
+        justify-content: center;
+      }
+
+      .hero {
+        padding: 100px 0 60px;
+        min-height: auto;
+      }
+
+      .hero-texto,
+      .hero-imagen {
+        text-align: center;
+      }
+
+      .hero-texto p {
+        text-align: center;
+      }
+
+      .botones {
+        justify-content: center;
+      }
+
+      .grupo-formulario {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .logo {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .logo-texto .titulo {
+        font-size: 1.05rem;
+      }
+
+      .logo-texto .subtitulo {
+        font-size: 0.72rem;
+      }
+
+      .menu {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .hero-texto h1 {
+        font-size: 2rem;
+      }
+
+      .encabezado-seccion h2 {
+        font-size: 1.7rem;
+      }
+
+      .formulario {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="contenedor barra">
+      <div class="logo">
+        <img src="logo.png" alt="Logo institucional">
+        <div class="logo-texto">
+          <span class="subtitulo">Institución pública de educación superior</span>
+          <span class="titulo">Instituto Superior Tecnológico Ayacucho</span>
+        </div>
+      </div>
+
+      <nav>
+        <ul class="menu">
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+          <li><a href="#cursos">Cursos</a></li>
+          <li><a href="#beneficios">Beneficios</a></li>
+          <li><a href="#inscripcion">Inscripción</a></li>
+          <li><a href="#beneficios">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="contenedor hero-contenido">
+        <div class="hero-texto">
+          <span class="etiqueta">Educación superior de calidad</span>
+          <h1>Formando profesionales para el desarrollo del país</h1>
+          <p>
+            Nuestro Instituto Superior impulsa la excelencia académica, la innovación tecnológica y el desarrollo integral de los estudiantes, mediante una formación moderna, inclusiva y orientada al fortalecimiento de capacidades profesionales al servicio de la sociedad.
+          </p>
+          <div class="botones">
+            <a href="#cursos" class="btn btn-principal">Ver cursos</a>
+            <a href="#inscripcion" class="btn btn-secundario">Inscribirse</a>
+          </div>
+        </div>
+
+        <div class="hero-imagen">
+          <img src="https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=80" alt="Estudiantes en el instituto">
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="nosotros">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>Sobre nuestra institución</h2>
+          <p>
+            Brindamos formación académica de alto nivel con enfoque práctico, valores institucionales y compromiso permanente con el desarrollo profesional de nuestros estudiantes.
+          </p>
+        </div>
+
+        <div class="institucional">
+          <div class="institucional-imagen">
+            <img src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1200&q=80" alt="Infraestructura institucional">
+          </div>
+
+          <div class="institucional-texto">
+            <h3>Compromiso con la excelencia educativa</h3>
+            <p>
+              Nuestro instituto promueve una enseñanza innovadora basada en competencias, integrando herramientas tecnológicas, proyectos formativos y metodologías activas que fortalecen el aprendizaje significativo de los estudiantes.
+            </p>
+            <p>
+              Contamos con docentes capacitados, ambientes adecuados y programas académicos diseñados para responder a las necesidades del entorno profesional, productivo y social, en concordancia con una visión institucional sólida y moderna.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion cursos" id="cursos">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>Nuestros cursos destacados</h2>
+          <p>
+            Descubre programas académicos orientados al desarrollo tecnológico, la innovación y la inserción laboral.
+          </p>
+        </div>
+
+        <div class="grid-cursos">
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80" alt="Curso de desarrollo web">
+            <div class="tarjeta-contenido">
+              <h3>Desarrollo Web</h3>
+              <p>
+                Aprende a diseñar sitios web modernos con HTML5, CSS3, diseño responsive y herramientas actuales para proyectos digitales profesionales.
+              </p>
+              <a href="#inscripcion">Inscribirme</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" alt="Curso de redes y sistemas">
+            <div class="tarjeta-contenido">
+              <h3>Redes y Sistemas</h3>
+              <p>
+                Desarrolla competencias en instalación, administración y mantenimiento de redes informáticas y entornos tecnológicos empresariales.
+              </p>
+              <a href="#inscripcion">Inscribirme</a>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=80" alt="Curso de soporte técnico">
+            <div class="tarjeta-contenido">
+              <h3>Soporte Técnico</h3>
+              <p>
+                Capacítate en diagnóstico, reparación y optimización de equipos de cómputo, ofreciendo soluciones eficientes en entornos reales.
+              </p>
+              <a href="#inscripcion">Inscribirme</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion" id="beneficios">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>¿Por qué estudiar con nosotros?</h2>
+          <p>
+            Nuestra propuesta educativa integra formación académica, innovación tecnológica y preparación para el mercado laboral.
+          </p>
+        </div>
+
+        <div class="beneficios-grid">
+          <div class="beneficio">
+            <h4>Docentes calificados</h4>
+            <p>Profesionales con experiencia académica y práctica en su especialidad.</p>
+          </div>
+          <div class="beneficio">
+            <h4>Formación práctica</h4>
+            <p>Metodologías activas y aprendizaje orientado a proyectos reales.</p>
+          </div>
+          <div class="beneficio">
+            <h4>Infraestructura moderna</h4>
+            <p>Espacios adecuados para fortalecer el aprendizaje y la innovación.</p>
+          </div>
+          <div class="beneficio">
+            <h4>Proyección profesional</h4>
+            <p>Programas enfocados en competencias demandadas por el entorno laboral.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seccion inscripcion" id="inscripcion">
+      <div class="contenedor">
+        <div class="encabezado-seccion">
+          <h2>Formulario de inscripción</h2>
+          <p>
+            Complete sus datos para registrar su inscripción en la base de datos institucional.
+          </p>
+        </div>
+
+        <form class="formulario" action="guardar.php" method="POST">
+          <div class="grupo-formulario">
+            <div class="campo">
+              <label for="nombre">Nombres</label>
+              <input type="text" id="nombre" name="nombre" required>
+            </div>
+
+            <div class="campo">
+              <label for="apellido">Apellidos</label>
+              <input type="text" id="apellido" name="apellido" required>
+            </div>
+
+            <div class="campo">
+              <label for="dni">DNI</label>
+              <input type="text" id="dni" name="dni" maxlength="8" required>
+            </div>
+
+            <div class="campo">
+              <label for="correo">Correo electrónico</label>
+              <input type="email" id="correo" name="correo" required>
+            </div>
+
+            <div class="campo campo-completo">
+              <label for="curso">Curso</label>
+              <select id="curso" name="curso" required>
+                <option value="">Seleccione un curso</option>
+                <option value="Desarrollo Web">Desarrollo Web</option>
+                <option value="Redes y Sistemas">Redes y Sistemas</option>
+                <option value="Soporte Técnico">Soporte Técnico</option>
+              </select>
+            </div>
+
+            <div class="campo campo-completo">
+              <label for="mensaje">Observaciones</label>
+              <textarea id="mensaje" name="mensaje" rows="4" placeholder="Escriba una observación opcional"></textarea>
+            </div>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" class="btn btn-principal">Guardar inscripción</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor">
+      <p>&copy; 2026 Instituto Superior Tecnológico Ayacucho. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
